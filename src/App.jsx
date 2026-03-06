@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 
-const API = "http://localhost:8080/api/v1";
+const API = import.meta.env.VITE_API_URL || "http://localhost:8080/api/v1";
 const fmt = (n) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(n ?? 0);
 
 const request = async (path, opts = {}, token) => {
